@@ -1,0 +1,3 @@
+.venv/
+inverted_cart.egg-info/
+__pycache__/
