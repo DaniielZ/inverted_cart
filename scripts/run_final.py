@@ -1,3 +1,4 @@
+import sys
 from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
@@ -5,16 +6,32 @@ from inverted_cart import motor, simulate, sensor
 
 
 # speed, torque = motor.readMotorData(Path("data/motor/bad_motor_data/motor_data_bad_slope.csv"))
-speed, torque = motor.readMotorData(Path("data/motor/motor_data.csv"))
-status, msg = motor.validateMotorData(speed, torque)
+def stop(file, msg):
+    # print the broken rule(s) and stop: the simulation only runs on valid data
+    print(f"{file} is not valid:")
+    for e in msg.split("; "):
+        print(f"  {e}")
+    sys.exit(1)
+
+
+motor_file = Path("data/motor/motor_data.csv")
+try:
+    speed, torque = motor.readMotorData(motor_file)
+    status, msg = motor.validateMotorData(speed, torque)
+except (OSError, ValueError) as e:
+    status, msg = False, str(e)
 if not status:
-    raise ValueError(status, msg)
+    stop(motor_file, msg)
 
 # time, theta = sensor.readSensorData(Path("data/sensor/bad_sensor_data/sensor_data_bounds.csv"))
-time, theta = sensor.readSensorData(Path("data/sensor/sensor_data.csv"))
-status, msg = sensor.validateSensorData(time, theta)
+sensor_file = Path("data/sensor/sensor_data.csv")
+try:
+    time, theta = sensor.readSensorData(sensor_file)
+    status, msg = sensor.validateSensorData(time, theta)
+except (OSError, ValueError) as e:
+    status, msg = False, str(e)
 if not status:
-    raise ValueError(status, msg)
+    stop(sensor_file, msg)
 
 Kp, Kd = 1161, 30 # from 7.
 motor_multiplyer = 450 # from 8.
