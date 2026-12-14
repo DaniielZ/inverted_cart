@@ -4,7 +4,10 @@ from inverted_cart.csv_reader import readTwoColumnCsv, joinErrors, SENSOR_HEADER
 
 def generateSensorData(t,theta, fails=Path("output/sensor_data.csv")):
     # fixed time step requirement
-    tg = np.arange(min(t),max(t), 0.01) 
+    # arange(min, max, 0.01) leaves out the end point (gives 500 rows for 0-5 s instead of 501),
+    # so count the steps and include max(t)
+    n = int(round((max(t) - min(t)) / 0.01))
+    tg = min(t) + 0.01 * np.arange(n + 1)
     theta = np.interp(tg, t, theta)           
     
     theta_noise = theta + 0.005 * np.random.randn(len(theta))
