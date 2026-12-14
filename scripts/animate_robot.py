@@ -20,10 +20,11 @@ ROOT = Path(__file__).resolve().parents[1]
 DT = 0.02     # frame step [s]
 SLOW = 2      # animation is slowed down 2x
 
+#slīdnis, kas nav slīdnis, jo ir manuāli jāraksta lol
 SETUPS = {
     # model, rhs, Kp, Kd, motor torque multiplier, default pushes, simulated time
     "test": dict(model=TEST_ROBOT, rhs=dynamics.testRhs, Kp=30, Kd=1.5, mult=1, pushes=[3.0, 3.5], t_end=3.0),
-    "own": dict(model=ROBOT, rhs=dynamics.invertedCartRhs, Kp=1161, Kd=30, mult=450, pushes=[5.0, 5.5], t_end=5.0),
+    "own": dict(model=ROBOT, rhs=dynamics.invertedCartRhs, Kp=1161, Kd=30, mult=450, pushes=[4.5, 5.0], t_end=5.0),
 }
 
 
